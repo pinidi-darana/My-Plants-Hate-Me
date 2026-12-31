@@ -24,7 +24,9 @@ plant.addEventListener("click", hop)
 
 const bubble = document.querySelector("#bubble")
 
+let thirsty = false
 function askForWater(){
+    thirsty = true
     bubble.style.display = "block"
 }
 
@@ -51,9 +53,23 @@ function putWaterBack(){
 function letGo(){
     if (!holding) return
     holding = false
+    if (thirsty && waterIsOnPlant()) drink()
     putWaterBack()
 }
 
 water.addEventListener("pointerdown", grabWater)
 addEventListener("pointermove", moveWater)
 addEventListener("pointerup", letGo)
+
+function waterIsOnPlant(){
+    const can=water.getBoundingClientRect()
+    const pot=plant.getBoundingClientRect()
+    return can.right > pot.left && can.left < pot.right && can.bottom > pot.top && can.top < pot.bottom
+}
+
+function drink(){
+    thirsty = false
+    bubble.style.display="none"
+    hop()
+    setTimeout(askForWater, 5000)
+}
