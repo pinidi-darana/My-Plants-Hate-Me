@@ -1,1 +1,24 @@
-/*my plants hate me - test the syncing*/
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #1a1027;
+}
+
+#game {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1280px;
+    height: 720px;
+    transform: translate(-50%, -50%);
+    background: #2d2a66;
+}
+
+#plant {
+    position: absolute;
+    left: 510px;
+    bottom: 110px;
+    width: 260px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 3px #f8efd8)
+}
