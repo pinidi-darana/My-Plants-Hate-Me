@@ -22,3 +22,22 @@ body {
     cursor: pointer;
     filter: drop-shadow(0 0 3px #f8efd8)
 }
+
+#bubble {
+    display: none;
+    position: absolute;
+    left: 720px;
+    bottom: 270px;
+    width: 150px;
+}
+
+#empty-bubble {
+    width: 100%;
+}
+
+#wish{
+    position: absolute;
+    left: 34px;
+    top: 18px;
+    width: 80px;
+}
