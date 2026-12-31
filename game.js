@@ -1,5 +1,7 @@
 const game = document.querySelector('#game')
 const plant = document.querySelector("#plant")
+const water = document.querySelector("#water")
+
 let size = 1
 
 function fitScreen(){
@@ -27,3 +29,31 @@ function askForWater(){
 }
 
 setTimeout(askForWater, 2000)
+
+let holding = false
+
+function grabWater(){
+    holding = true
+}
+
+function moveWater(mouse){
+    if (!holding) return
+    const screen = game.getBoundingClientRect()
+    water.style.left = (mouse.clientX - screen.left)/size-45+"px"
+    water.style.top = (mouse.clientY - screen.top)/size-45+"px"
+}
+
+function putWaterBack(){
+    water.style.left = "595px"
+    water.style.top = "615px"
+}
+
+function letGo(){
+    if (!holding) return
+    holding = false
+    putWaterBack()
+}
+
+water.addEventListener("pointerdown", grabWater)
+addEventListener("pointermove", moveWater)
+addEventListener("pointerup", letGo)
