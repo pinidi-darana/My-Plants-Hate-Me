@@ -100,7 +100,7 @@ function turnIntoMonster(){
 }
 
 const hours = ["10 PM", "11 PM", "12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM"]
-let seconds = 100
+let seconds = 0
 let playing = true
 
 function everySecond(){

@@ -11,7 +11,7 @@ body {
     width: 1280px;
     height: 720px;
     transform: translate(-50%, -50%);
-    background: #2d2a66;
+    background: #2d2a66 url("images/night.jpeg");
     user-select: none;
     overflow:hidden;
 }
@@ -19,7 +19,7 @@ body {
 #plant {
     position: absolute;
     left: 510px;
-    bottom: 110px;
+    bottom: 98px;
     width: 260px;
     cursor: pointer;
     filter: drop-shadow(0 0 3px #f8efd8)
@@ -29,7 +29,7 @@ body {
     display: none;
     position: absolute;
     left: 751px;
-    bottom: 290px;
+    bottom: 278px;
     width: 150px;
 }
 
@@ -46,7 +46,7 @@ body {
 
 .thing {
     position: absolute;
-    top: 615px;
+    top: 621px;
     width: 90px;
     cursor: grab;
     touch-action: none;
@@ -101,4 +101,33 @@ body {
     border: 5px solid #4a2d2b;
     border-radius: 20px;
     cursor: pointer;
+}
+
+#tray {
+    position: absolute;
+    left: 395px;
+    top: 620px;
+    width: 490px;
+    height: 98px;
+    box-sizing: border-box;
+    background: #f8efd8;
+    border: 5px solid #4a2d2b;
+    border-radius: 24px;
+}
+
+#lamp-light{
+    position: absolute;
+    left: 340px;
+    top: 140px;
+    width: 600px;
+    height: 470px;
+    background: linear-gradient(#ffd86b88, transparent);
+    clip-path: polygon(48% 0, 55% 0, 100% 100%, 0 100%);
+    pointer-events:none;
+    animation: flicker 5s infinite;
+}
+
+@keyframes flicker{
+    0%, 90%, 94%, 100% {opacity:1}
+    92%, 96% {opacity:0.3}
 }
