@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&display=swap");
+
 body {
     margin: 0;
     overflow: hidden;
@@ -64,7 +66,7 @@ body {
     top: 24px;
     margin: 0;
     padding: 8px 24px;
-    font: bold 36px "Comic Sans MS", cursive;
+    font: 60px "East Sea Dokdo", cursive;
     color: #4a2d2b;
     background: #f8efd8;
     border: 5px solid #4a2d2b;
@@ -79,23 +81,26 @@ body {
     align-items: center;
     justify-content:center;
     background:#1a1027dd;
-    font-family: "Comic Sans MS", cursive;
+    font-family: "East Sea Dokdo", cursive;
     color:#f8efd8;
 }
 
 #message {
-    font-size: 72px;
+    font-size: 140px;
+    font-weight: normal;
+    line-height: 1;
     margin: 0 0 10px;
 }
 
 #joke {
-    font-size: 36px;
+    font-size: 72px;
+    line-height: 1;
     margin: 0 0 30px;
 }
 
 #again {
-    padding: 14px 40px;
-    font: bold 34px "Comic Sans MS", cursive;
+    padding: 6px 40px;
+    font: 62px "East Sea Dokdo", cursive;
     color:#4a2d2b;
     background: #f0cf74;
     border: 5px solid #4a2d2b;

@@ -132,18 +132,33 @@ function pickOne(words){
     return words[Math.floor(Math.random()*words.length)]
 }
 
+function writeMessy(place, words){
+    place.textContent=""
+    for (const letter of words){
+        const bit = document.createElement("span")
+        const tilt = Math.random()*24-12
+        const up = Math.random()*0.16-0.08
+        const big=0.85+Math.random()*0.35
+        bit.textContent=letter
+        bit.style.display="inline-block"
+        bit.style.whiteSpace="pre"
+        bit.style.transform=`rotate(${tilt}deg) translateY(${up}em) scale(${big})`
+        place.append(bit)
+    }
+}
+
 function morningCame(){
     playing = false
-    message.textContent="You made it to 6 AM!"
+    writeMessy(message, "You made it to 6 AM!")
     message.style.color="#f0cf74"
-    joke.textContent = pickOne(niceWords)
+    writeMessy(joke, pickOne(niceWords))
     theEnd.style.display = "flex"
 }
 
 function theyAllLeft(){
-    message.textContent="They ran away!"
+    writeMessy(message, "They ran away!")
     message.style.color="#e88a80"
-    joke.textContent = pickOne(meanWords)
+    writeMessy(joke, pickOne(meanWords))
     theEnd.style.display = "flex"
 }
 
@@ -166,3 +181,5 @@ function runAway(){
     ], {duration: 1500, fill: "forwards"})
     setTimeout(theyAllLeft, 1500)
 }
+
+writeMessy(again, "Play again")
