@@ -2,6 +2,10 @@ const game = document.querySelector('#game')
 const plant = document.querySelector("#plant")
 const things = document.querySelectorAll(".thing")
 const clock = document.querySelector("#clock")
+const theEnd = document.querySelector("#the-end")
+const message = document.querySelector("#message")
+const again = document.querySelector("#again")
+const joke = document.querySelector("#joke")
 
 let size = 1
 
@@ -30,6 +34,7 @@ const everything = ["water", "snack", "moon", "song"]
 let wish = ""
 
 function askForSomething(){
+    if(!playing) return
     wish = everything[Math.floor(Math.random()*4)]
     wishPicture.src = `images/${wish}.png`
     bubble.style.display="block"
@@ -95,7 +100,7 @@ function turnIntoMonster(){
 }
 
 const hours = ["10 PM", "11 PM", "12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM"]
-let seconds = 0
+let seconds = 100
 let playing = true
 
 function everySecond(){
@@ -118,4 +123,46 @@ function shake(){
         {transform: "rotate(4deg)"},
         {transform: "rotate(-4deg)"}
     ], {duration: 200, iterations:5})
+}
+
+const niceWords = ["Fine. You can stay.","They hate you a little less today", "Nobody ran away. Weird."]
+const meanWords = ["They left you", "They hate you", "Even the plants said no"]
+
+function pickOne(words){
+    return words[Math.floor(Math.random()*words.length)]
+}
+
+function morningCame(){
+    playing = false
+    message.textContent="You made it to 6 AM!"
+    message.style.color="#f0cf74"
+    joke.textContent = pickOne(niceWords)
+    theEnd.style.display = "flex"
+}
+
+function theyAllLeft(){
+    message.textContent="They ran away!"
+    message.style.color="#e88a80"
+    joke.textContent = pickOne(meanWords)
+    theEnd.style.display = "flex"
+}
+
+function playAgain(){
+    location.reload()
+}
+
+again.addEventListener("click", playAgain)
+
+function runAway(){
+    playing = false
+    wish=""
+    bubble.style.display="none"
+    plant.animate([
+        {transform: "translateX(0) rotate(0deg)"},
+        {transform: "translateX(200px) rotate(-12deg)"},
+        {transform: "translateX(400px) rotate(12deg)"},
+        {transform: "translateX(600px) rotate(-12deg)"},
+        {transform: "translateX(850px) rotate(12deg)"}
+    ], {duration: 1500, fill: "forwards"})
+    setTimeout(theyAllLeft, 1500)
 }
