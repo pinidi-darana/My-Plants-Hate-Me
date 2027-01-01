@@ -1,6 +1,6 @@
 const game = document.querySelector('#game')
 const plant = document.querySelector("#plant")
-const water = document.querySelector("#water")
+const things = document.querySelectorAll(".thing")
 
 let size = 1
 
@@ -32,39 +32,39 @@ function askForWater(){
 
 setTimeout(askForWater, 2000)
 
-let holding = false
+let holding = null
 
-function grabWater(){
-    holding = true
+function grab(mouse){
+    holding = mouse.target
 }
 
-function moveWater(mouse){
+function carry(mouse){
     if (!holding) return
     const screen = game.getBoundingClientRect()
-    water.style.left = (mouse.clientX - screen.left)/size-45+"px"
-    water.style.top = (mouse.clientY - screen.top)/size-45+"px"
+    holding.style.left = (mouse.clientX - screen.left)/size-45+"px"
+    holding.style.top = (mouse.clientY - screen.top)/size-45+"px"
 }
 
-function putWaterBack(){
-    water.style.left = "595px"
-    water.style.top = "615px"
+function putBack(){
+    holding.style.left = ""
+    holding.style.top = ""
+    holding = null
 }
 
 function letGo(){
     if (!holding) return
-    holding = false
-    if (thirsty && waterIsOnPlant()) drink()
-    putWaterBack()
+    if (holding.id === "water" && thirsty && isOnPlant()) drink()
+    putBack()
 }
 
-water.addEventListener("pointerdown", grabWater)
-addEventListener("pointermove", moveWater)
+for (const thing of things) thing.addEventListener("pointerdown", grab)
+addEventListener("pointermove", carry)
 addEventListener("pointerup", letGo)
 
-function waterIsOnPlant(){
-    const can=water.getBoundingClientRect()
+function isOnPlant(){
+    const thing=holding.getBoundingClientRect()
     const pot=plant.getBoundingClientRect()
-    return can.right > pot.left && can.left < pot.right && can.bottom > pot.top && can.top < pot.bottom
+    return thing.right > pot.left && thing.left < pot.right && thing.bottom > pot.top && thing.top < pot.bottom
 }
 
 function drink(){

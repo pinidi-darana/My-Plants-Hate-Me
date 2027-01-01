@@ -43,11 +43,16 @@ body {
     width: 80px;
 }
 
-#water{
+.thing {
     position: absolute;
-    left: 595px;
     top: 615px;
     width: 90px;
     cursor: grab;
     touch-action: none;
+    filter: drop-shadow(0 0 3px #f8efd8);
 }
+
+#water{left:415px}
+#snack{left:535px}
+#moon{left:655px}
+#song{left:775px}
