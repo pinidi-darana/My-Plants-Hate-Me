@@ -15,7 +15,7 @@ addEventListener("resize", fitScreen)
 function hop(){
     plant.animate([
         {transform: "translateY(0)"},
-        {transform: "translateY(-40px)"},
+        {transform: "translateY(-100px)"},
         {transform: "translateY(0)"}
     ], 400)
 }
