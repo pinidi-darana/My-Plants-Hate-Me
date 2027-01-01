@@ -13,6 +13,7 @@ body {
     transform: translate(-50%, -50%);
     background: #2d2a66;
     user-select: none;
+    overflow:hidden;
 }
 
 #plant {
@@ -27,8 +28,8 @@ body {
 #bubble {
     display: none;
     position: absolute;
-    left: 720px;
-    bottom: 270px;
+    left: 751px;
+    bottom: 290px;
     width: 150px;
 }
 
@@ -56,3 +57,16 @@ body {
 #snack{left:535px}
 #moon{left:655px}
 #song{left:775px}
+
+#clock {
+    position: absolute;
+    left: 30px;
+    top: 24px;
+    margin: 0;
+    padding: 8px 24px;
+    font: bold 36px "Comic Sans MS", cursive;
+    color: #4a2d2b;
+    background: #f8efd8;
+    border: 5px solid #4a2d2b;
+    border-radius: 20px;
+}

@@ -1,6 +1,7 @@
 const game = document.querySelector('#game')
 const plant = document.querySelector("#plant")
 const things = document.querySelectorAll(".thing")
+const clock = document.querySelector("#clock")
 
 let size = 1
 
@@ -93,11 +94,20 @@ function turnIntoMonster(){
     shake()
 }
 
+const hours = ["10 PM", "11 PM", "12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM"]
+let seconds = 0
+let playing = true
+
 function everySecond(){
+    if (!playing) return
+    seconds++
+    clock.textContent = hours[Math.floor(seconds/15)]
+    if (seconds === 120) return morningCame()
     if (wish === "") return
     waiting++
     if (waiting === 10) getGrumpy()
     if (waiting === 20) turnIntoMonster()
+    if (waiting === 35) runAway()
 }
 
 setInterval(everySecond, 1000)
