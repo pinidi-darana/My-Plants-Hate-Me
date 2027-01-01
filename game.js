@@ -24,13 +24,16 @@ plant.addEventListener("click", hop)
 
 const bubble = document.querySelector("#bubble")
 
-let thirsty = false
-function askForWater(){
-    thirsty = true
-    bubble.style.display = "block"
-}
+const wishPicture = document.querySelector("#wish")
+const everything = ["water", "snack", "moon", "song"]
+let wish = ""
 
-setTimeout(askForWater, 2000)
+function askForSomething(){
+    wish = everything[Math.floor(Math.random()*4)]
+    wishPicture.src = `images/${wish}.png`
+    bubble.style.display="block"
+}
+setTimeout(askForSomething, 2000)
 
 let holding = null
 
@@ -53,7 +56,7 @@ function putBack(){
 
 function letGo(){
     if (!holding) return
-    if (holding.id === "water" && thirsty && isOnPlant()) drink()
+    if (holding.id === wish && isOnPlant()) yay()
     putBack()
 }
 
@@ -67,9 +70,9 @@ function isOnPlant(){
     return thing.right > pot.left && thing.left < pot.right && thing.bottom > pot.top && thing.top < pot.bottom
 }
 
-function drink(){
-    thirsty = false
+function yay(){
+    wish = ""
     bubble.style.display="none"
     hop()
-    setTimeout(askForWater, 5000)
+    setTimeout(askForSomething, 5000)
 }
