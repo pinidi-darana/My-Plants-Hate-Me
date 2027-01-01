@@ -72,7 +72,40 @@ function isOnPlant(){
 
 function yay(){
     wish = ""
+    waiting = 0
+    plant.src = "images/radish-happy.png"
     bubble.style.display="none"
     hop()
     setTimeout(askForSomething, 5000)
+}
+
+
+let waiting = 0
+
+function getGrumpy(){
+    plant.src = "images/radish-grumpy.png"
+}
+
+function turnIntoMonster(){
+    plant.src = "images/radish-monster.png"
+    wish = "song"
+    wishPicture.src = "images/song.png"
+    shake()
+}
+
+function everySecond(){
+    if (wish === "") return
+    waiting++
+    if (waiting === 10) getGrumpy()
+    if (waiting === 20) turnIntoMonster()
+}
+
+setInterval(everySecond, 1000)
+
+function shake(){
+    plant.animate([
+        {transform: "rotate(-4deg)"},
+        {transform: "rotate(4deg)"},
+        {transform: "rotate(-4deg)"}
+    ], {duration: 200, iterations:5})
 }
